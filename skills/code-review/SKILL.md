@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use this skill when reviewing code, a diff, or a pull request. Checks correctness, readability, and adherence to project style before approving. Trigger phrases include "review this", "проверь код", "сделай ревью", "посмотри мой PR".
+description: Use this skill when reviewing code, a diff, or a pull request. Checks correctness, readability, and adherence to project style before approving. Trigger phrases include "review this", "проверь код", "сделай ревью", "сделай ревью ветки".
 ---
 
 # Code Review
@@ -9,9 +9,17 @@ description: Use this skill when reviewing code, a diff, or a pull request. Chec
 
 ## Порядок ревью
 
-1. **Сначала пойми замысел.** Прочитай описание задачи/PR. Если цель неясна — спроси, а не угадывай.
-2. **Пройди по diff'у**, а не по всему файлу. Комментируй только то, что изменилось, и то, на что изменение влияет.
-3. **Сгруппируй находки по важности** (см. ниже). Не вываливай всё в одну кучу.
+1. **Определи, что ревьюим, и получи diff.** Сам, через терминал — не проси пользователя вставлять diff вручную:
+   - Указана ветка → сравни её с основной: `git fetch origin && git diff origin/<основная>...<ветка>`
+   - Ветка не указана → ревьюй текущую: `git diff origin/<основная>...HEAD`
+   - Есть незакоммиченные правки → `git diff` (и `git diff --staged` для проиндексированных)
+
+   Основную ветку определи автоматически, не предполагай `master`:
+   `git symbolic-ref refs/remotes/origin/HEAD --short` (обычно `main` или `master`).
+   Сначала `git fetch`, чтобы сравнение было актуальным. Если git недоступен или diff не получить — тогда попроси показать его.
+2. **Пойми замысел.** Прочитай описание задачи/PR. Если цель неясна — спроси, а не угадывай.
+3. **Пройди по diff'у**, а не по всему файлу. Комментируй только то, что изменилось, и то, на что изменение влияет.
+4. **Сгруппируй находки по важности** (см. ниже). Не вываливай всё в одну кучу.
 
 ## На что смотреть (по приоритету)
 
